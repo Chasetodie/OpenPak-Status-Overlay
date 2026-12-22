@@ -15,8 +15,8 @@
 
 void debugLog(const std::string& msg) {
     mkdir("sdmc:/switch", 0777);
-    mkdir("sdmc:/switch/nextendo-status", 0777);
-    FILE* f = fopen("sdmc:/switch/nextendo-status/debug.log", "a");
+    mkdir("sdmc:/switch/openpak-status", 0777);
+    FILE* f = fopen("sdmc:/switch/openpak-status/debug.log", "a");
     if (f) {
         fwrite(msg.data(), 1, msg.size(), f);
         fwrite("\n", 1, 1, f);
@@ -60,9 +60,9 @@ static const SocketInitConfig socketConfig = {
     .bsd_service_type = BsdServiceType_User,
 };
 
-static const std::vector<std::string> NEXTENDO_FALLBACK_IPS = {
-    "104.21.84.82",
-    "172.67.190.75",
+static const std::vector<std::string> OPENPAK_FALLBACK_IPS = {
+    "104.21.51.242",
+    "172.67.192.61",
 };
 
 static const std::vector<std::string> GITHUB_FALLBACK_IPS = {
@@ -72,9 +72,9 @@ static const std::vector<std::string> GITHUB_FALLBACK_IPS = {
     "185.199.111.133",
 };
 
-static const std::string GAMES_JSON_URL = "https://raw.githubusercontent.com/Chasetodie/Nextendo-Status-Overlay/main/assets/data/games.json";
-static const std::string ICON_BASE_URL  = "https://raw.githubusercontent.com/Chasetodie/Nextendo-Status-Overlay/main/assets/images/";
-static const char* GAMES_CACHE_PATH = "sdmc:/switch/nextendo-status/games_cache.json";
+static const std::string GAMES_JSON_URL = "https://raw.githubusercontent.com/Chasetodie/OpenPak-Status-Overlay/main/assets/data/games.json";
+static const std::string ICON_BASE_URL  = "https://raw.githubusercontent.com/Chasetodie/OpenPak-Status-Overlay/main/assets/images/";
+static const char* GAMES_CACHE_PATH = "sdmc:/switch/openpak-status/games_cache.json";
 
 struct GameEntry {
     std::string name;
@@ -93,6 +93,7 @@ static std::string g_lastError;
 static std::atomic<bool> g_dirty{false};
 static std::atomic<bool> g_overlayVisible{false};
 static std::atomic<bool> g_threadRunning{false};
+static std::atomic<int> g_networkOnline{-1};
 
 static Thread g_pollThread;
 alignas(0x1000) static u8 g_threadStack[0x4000];
@@ -135,6 +136,7 @@ std::string fetchUrl(const std::string& url, const std::string& host, const std:
     curl_easy_setopt(curl, CURLOPT_TIMEOUT, 8L);
     curl_easy_setopt(curl, CURLOPT_SSL_VERIFYPEER, 1L);
     curl_easy_setopt(curl, CURLOPT_FOLLOWLOCATION, 1L);
+    curl_easy_setopt(curl, CURLOPT_USERAGENT, "OpenPakStatusOverlay/1.0");
 
     std::string ip = resolveHostToIp(host);
     struct curl_slist* resolveList = nullptr;
@@ -163,22 +165,31 @@ std::string fetchUrl(const std::string& url, const std::string& host, const std:
 }
 
 std::string fetchOnlineCounts(std::string& errorOut) {
-    return fetchUrl("https://nextendo.network/api/online-counts", "nextendo.network", NEXTENDO_FALLBACK_IPS, errorOut);
+    return fetchUrl("https://openpak.org/status/live.json", "openpak.org", OPENPAK_FALLBACK_IPS, errorOut);
 }
 
 std::map<std::string, int> parseOnlineCounts(const std::string& rawJson) {
     std::map<std::string, int> result;
+    g_networkOnline = -1;
+
     json_error_t error;
     json_t* root = json_loads(rawJson.c_str(), 0, &error);
     if (!root) return result;
 
-    json_t* counts = json_object_get(root, "counts");
-    if (json_is_object(counts)) {
-        const char* key;
-        json_t* value;
-        json_object_foreach(counts, key, value) {
-            if (json_is_integer(value)) {
-                result[key] = (int)json_integer_value(value);
+    json_t* online = json_object_get(root, "Online");
+    if (json_is_integer(online)) g_networkOnline = (int)json_integer_value(online);
+
+    json_t* titles = json_object_get(root, "Titles");
+    if (json_is_array(titles)) {
+        size_t index;
+        json_t* t;
+        json_array_foreach(titles, index, t) {
+            json_t* jid = json_object_get(t, "ID");
+            json_t* jplayers = json_object_get(t, "Players");
+            if (json_is_string(jid) && json_is_integer(jplayers)) {
+                std::string id = json_string_value(jid);
+                std::transform(id.begin(), id.end(), id.begin(), ::tolower);
+                result[id] = (int)json_integer_value(jplayers);
             }
         }
     }
@@ -232,7 +243,7 @@ std::vector<GameEntry> parseGamesJson(const std::string& rawJson) {
 }
 
 std::string loadOrFetchIcon(const std::string& slug) {
-    std::string cachePath = "sdmc:/switch/nextendo-status/icons/" + slug + ".bin";
+    std::string cachePath = "sdmc:/switch/openpak-status/icons/" + slug + ".bin";
 
     FILE* f = fopen(cachePath.c_str(), "rb");
     if (f) {
@@ -250,7 +261,7 @@ std::string loadOrFetchIcon(const std::string& slug) {
     std::string data = fetchUrl(url, "raw.githubusercontent.com", GITHUB_FALLBACK_IPS, error);
 
     if (!data.empty()) {
-        mkdir("sdmc:/switch/nextendo-status/icons", 0777);
+        mkdir("sdmc:/switch/openpak-status/icons", 0777);
         FILE* out = fopen(cachePath.c_str(), "wb");
         if (out) {
             fwrite(data.data(), 1, data.size(), out);
@@ -324,7 +335,7 @@ static void pollThreadFunc(void*) {
             g_dirty = true;
         }
 
-        for (int i = 0; i < 15 && g_threadRunning.load(); i++) {
+        for (int i = 0; i < 30 && g_threadRunning.load(); i++) {
             svcSleepThread(1'000'000'000LL);
         }
     }
@@ -415,7 +426,7 @@ private:
                 maxCount = std::max(maxCount, it->second);
             }
         }
-        std::string text = anyOnline ? ("Jugadores: " + std::to_string(maxCount)) : "Offline";
+        std::string text = "Jugadores: " + std::to_string(maxCount);
         m_countItem->setText(text);
     }
 
@@ -440,7 +451,7 @@ public:
     }
 
     virtual tsl::elm::Element* createUI() override {
-        m_frame = new tsl::elm::OverlayFrame("Nextendo Status", "--:--:--");
+        m_frame = new tsl::elm::OverlayFrame("OpenPak Status", "--:--:--");
         auto list = new tsl::elm::List();
 
         m_summaryHeader = new tsl::elm::CategoryHeader("Jugadores en línea: --");
@@ -505,15 +516,16 @@ private:
                 totalOnline += maxCount;
                 m_items[game.name]->setValue(std::to_string(maxCount) + " jugadores", false);
             } else {
-                m_items[game.name]->setValue("Offline", true);
+                m_items[game.name]->setValue("0 jugadores", true);
             }
         }
 
         char summaryBuf[48];
-        if (countsCopy.empty()) {
+        int netOnline = g_networkOnline.load();
+        if (netOnline < 0) {
             snprintf(summaryBuf, sizeof(summaryBuf), "%s", errCopy.empty() ? "Sin datos" : errCopy.c_str());
         } else {
-            snprintf(summaryBuf, sizeof(summaryBuf), "Jugadores en línea: %d", totalOnline);
+            snprintf(summaryBuf, sizeof(summaryBuf), "Jugadores en línea: %d", netOnline);
         }
         m_summaryHeader->setText(summaryBuf);
     }
