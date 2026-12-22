@@ -1,6 +1,6 @@
-# Nextendo Status Overlay
+# OpenPak Status Overlay
 
-Overlay para Nintendo Switch (Atmosphere + Tesla Menu / Ultrahand) que muestra en tiempo real cuántos jugadores hay conectados por juego en **Nextendo Network**, directamente en la consola — sin tener que revisar el sitio web o el teléfono.
+Overlay para Nintendo Switch (Atmosphere + Tesla Menu / Ultrahand) que muestra en tiempo real cuántos jugadores hay conectados por juego en **OpenPak Network**, directamente en la consola — sin tener que revisar el sitio web o el teléfono.
 
 ## Características
 
@@ -26,7 +26,7 @@ Overlay para Nintendo Switch (Atmosphere + Tesla Menu / Ultrahand) que muestra e
 
 1. Descarga el `.ovl` más reciente.
 2. Cópialo a la carpeta `/switch/.overlays/` de tu tarjeta SD.
-3. Abre el menú de overlays con **L + D-Pad abajo** (o el combo que tengas configurado) y selecciona **Nextendo Status**.
+3. Abre el menú de overlays con **L + D-Pad abajo** (o el combo que tengas configurado) y selecciona **OpenPak Status**.
 
 ## Compilar desde el código fuente
 
@@ -42,7 +42,7 @@ Overlay para Nintendo Switch (Atmosphere + Tesla Menu / Ultrahand) que muestra e
 
 ```bash
 git clone --recursive <url-de-este-repo>
-cd nextendo-status-overlay
+cd openpak-status-overlay
 make
 ```
 
@@ -92,9 +92,9 @@ El tamaño usado actualmente es **256×256** píxeles — si cambias el tamaño 
 ## Créditos
 
 - [WerWolv](https://github.com/WerWolv) — [libtesla](https://github.com/WerWolv/libtesla) y [Tesla-Template](https://github.com/WerWolv/Tesla-Template).
-- [Nextendo Network](https://nextendo.network) — por la API de estado de jugadores.
+- [Openpak Network](https://openpak.org) — por la API de estado de jugadores.
 - devkitPro — toolchain de desarrollo homebrew para Switch.
 
 ## Aviso
 
-Este proyecto es un cliente no oficial y no está afiliado a Nintendo ni a Nextendo Network. Requiere una consola con software personalizado (CFW) y no se distribuyen aquí herramientas para obtenerlo.
+Este proyecto es un cliente no oficial y no está afiliado a Nintendo ni a OpenPak Network. Requiere una consola con software personalizado (CFW) y no se distribuyen aquí herramientas para obtenerlo.
