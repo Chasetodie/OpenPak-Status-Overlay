@@ -94,6 +94,7 @@ static std::atomic<bool> g_dirty{false};
 static std::atomic<bool> g_overlayVisible{false};
 static std::atomic<bool> g_threadRunning{false};
 static std::atomic<int> g_networkOnline{-1};
+static std::atomic<u64> g_lastUpdateTick{0};
 
 static Thread g_pollThread;
 alignas(0x1000) static u8 g_threadStack[0x4000];
@@ -333,6 +334,7 @@ static void pollThreadFunc(void*) {
             mutexUnlock(&g_mutex);
 
             g_dirty = true;
+            if (g_networkOnline.load() >= 0) g_lastUpdateTick = armGetSystemTick();
         }
 
         for (int i = 0; i < 30 && g_threadRunning.load(); i++) {
@@ -367,14 +369,8 @@ public:
         });
         list->addItem(iconDrawer, 276);
 
-        if (!m_game.version.empty() || m_game.percent >= 0) {
-            std::string combined;
-            if (!m_game.version.empty()) combined += "v" + m_game.version;
-            if (m_game.percent >= 0) {
-                if (!combined.empty()) combined += "  •  ";
-                combined += std::to_string(m_game.percent) + "% completo";
-            }
-            list->addItem(new tsl::elm::CategoryHeader(combined));
+        if (!m_game.version.empty()) {
+            list->addItem(new tsl::elm::CategoryHeader("v" + m_game.version));
         }
 
         if (!m_game.status.empty()) {
@@ -448,6 +444,7 @@ public:
         g_lastError = error;
         mutexUnlock(&g_mutex);
         g_dirty = true;
+        if (g_networkOnline.load() >= 0) g_lastUpdateTick = armGetSystemTick();
     }
 
     virtual tsl::elm::Element* createUI() override {
@@ -479,6 +476,21 @@ public:
         if (g_dirty.exchange(false)) {
             refreshUI();
         }
+
+        u64 tick = g_lastUpdateTick.load();
+        if (tick != 0) {
+            u64 secs = armTicksToNs(armGetSystemTick() - tick) / 1000000000ULL;
+            if (secs != m_lastShownSecs) {
+                m_lastShownSecs = secs;
+                char buf[48];
+                if (secs < 60) {
+                    snprintf(buf, sizeof(buf), "Última act.: hace %llu s", (unsigned long long)secs);
+                } else {
+                    snprintf(buf, sizeof(buf), "Última act.: hace %llu min", (unsigned long long)(secs / 60));
+                }
+                m_frame->setSubtitle(buf);
+            }
+        }
     }
 
     virtual bool handleInput(u64 keysDown, u64 keysHeld, const HidTouchState &touchPos, HidAnalogStickState joyStickPosLeft, HidAnalogStickState joyStickPosRight) override {
@@ -491,15 +503,6 @@ private:
         auto countsCopy = g_counts;
         std::string errCopy = g_lastError;
         mutexUnlock(&g_mutex);
-
-        u64 timestamp;
-        timeGetCurrentTime(TimeType_LocalSystemClock, &timestamp);
-        TimeCalendarTime caltime;
-        TimeCalendarAdditionalInfo addinfo;
-        timeToCalendarTimeWithMyRule(timestamp, &caltime, &addinfo);
-        char timeBuf[32];
-        snprintf(timeBuf, sizeof(timeBuf), "Última act.: %02d:%02d:%02d", caltime.hour, caltime.minute, caltime.second);
-        m_frame->setSubtitle(timeBuf);
 
         int totalOnline = 0;
         for (const auto& game : g_games) {
@@ -533,6 +536,7 @@ private:
     tsl::elm::OverlayFrame* m_frame;
     tsl::elm::CategoryHeader* m_summaryHeader;
     std::map<std::string, tsl::elm::ListItem*> m_items;
+    u64 m_lastShownSecs = ~0ULL;
 };
 
 class OverlayTest : public tsl::Overlay {
@@ -540,7 +544,6 @@ public:
     virtual void initServices() override {
         fsdevMountSdmc();
 
-        timeInitialize();
         nifmInitialize(NifmServiceType_User);
         socketInitialize(&socketConfig);
         curl_global_init(CURL_GLOBAL_DEFAULT);
@@ -560,7 +563,6 @@ public:
         curl_global_cleanup();
         socketExit();
         nifmExit();
-        timeExit();
 
         fsdevUnmountDevice("sdmc");
     }
