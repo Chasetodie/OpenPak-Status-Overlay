@@ -11,10 +11,10 @@ Overlay para Nintendo Switch (Atmosphere + Tesla Menu / Ultrahand) que muestra e
 ## Capturas
  
 <p float="left">
-  <img src="assets/screenshots/test.jpg"/>
-  <img src="assets/screenshots/test.jpg"/>
-  <img src="assets/screenshots/test.jpg"/>
-  <img src="assets/screenshots/test.jpg"/>
+  <img src="assets/screenshots/test1.jpg"/>
+  <img src="assets/screenshots/test2.jpg"/>
+  <img src="assets/screenshots/test3.jpg"/>
+  <img src="assets/screenshots/test4.jpg"/>
 </p>
 
 ## Requisitos
