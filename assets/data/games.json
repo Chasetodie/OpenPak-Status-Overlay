@@ -26,6 +26,9 @@
     { "name": "Minecraft Dungeons II", "ids": ["0100a7c01b792000"], "icon": "minedung2", "version": "1.0.1", "percent": 65, "status": "Inicio de sesión, héroes, inventario y grupos en línea" },
     { "name": "Super Mario Party Jamboree", "ids": ["0100965017338000"], "icon": "mariojamb", "version": "2.3.0", "percent": 100, "status": "Todos los modos en límea, emparejamiento y salas con amigos" },
     { "name": "Ultimate Chicken Horse", "ids": ["0100fcf002a58000"], "icon": "uch", "version": "1.13.13.765", "percent": 90, "status": "Juego en línea, salas con amigos y niveles personalizados" },
-    { "name": "Monopoly for Nintendo Switch", "ids": ["01007430037f6000"], "icon": "monopoly", "version": "1.0.5", "percent": 75, "status": "" }
+    { "name": "Monopoly for Nintendo Switch", "ids": ["01007430037f6000"], "icon": "monopoly", "version": "1.0.5", "percent": 75, "status": "" },
+    { "name": "Monster Hunter Rise", "ids": ["0100b04011742000"], "icon": "" },
+    { "name": "Stick Fight: The Game", "ids": ["0100622009fb0000"], "icon": "" },
+    { "name": "The Legend of Zelda: Breath of the Wild", "ids": ["01007ef00011e000"], "icon": "" }
   ]
 }
