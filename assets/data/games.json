@@ -31,6 +31,9 @@
     { "name": "Stick Fight: The Game", "ids": ["0100622009fb0000"], "icon": "", "version": "1.0.52" },
     { "name": "The Legend of Zelda: Breath of the Wild", "ids": ["01007ef00011e000"], "icon": "", "version": "1.9.0" },
     { "name": "Diablo II: Resurrected", "ids": ["0100726014352000"], "icon": "" },
-    { "name": "Minecraft Dungeons", "ids": ["01006c100ec08000"], "icon": "" }
+    { "name": "Minecraft Dungeons", "ids": ["01006c100ec08000"], "icon": "" },
+    { "name": "Cuphead", "ids": ["0100a5c00d162000"], "icon": "" },
+    { "name": "Grand Theft Auto: San Andreas – The Definitive Edition", "ids": ["010065a014024000"], "icon": "" },
+    { "name": "Pico Park", "ids": ["01004ea00df70000"], "icon": "" }
   ]
 }
