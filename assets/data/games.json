@@ -34,6 +34,9 @@
     { "name": "Minecraft Dungeons", "ids": ["01006c100ec08000"], "icon": "" },
     { "name": "Cuphead", "ids": ["0100a5c00d162000"], "icon": "" },
     { "name": "Grand Theft Auto: San Andreas – The Definitive Edition", "ids": ["010065a014024000"], "icon": "" },
-    { "name": "Pico Park", "ids": ["01004ea00df70000"], "icon": "" }
+    { "name": "Pico Park", "ids": ["01004ea00df70000"], "icon": "" },
+    { "name": "Boomerang Fu", "ids": ["010081a00ee62000"], "icon": "" },
+    { "name": "Minecraft", "ids": ["0100d71004694000"], "icon": "" },
+    { "name": "Pokemon Legends: Arceus", "ids": ["01001f5010dfa000"], "icon": "" }
   ]
 }
