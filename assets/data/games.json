@@ -29,6 +29,8 @@
     { "name": "Monopoly for Nintendo Switch", "ids": ["01007430037f6000"], "icon": "monopoly", "version": "1.0.5", "percent": 75, "status": "" },
     { "name": "Monster Hunter Rise", "ids": ["0100b04011742000"], "icon": "", "version": "16.0.2" },
     { "name": "Stick Fight: The Game", "ids": ["0100622009fb0000"], "icon": "", "version": "1.0.52" },
-    { "name": "The Legend of Zelda: Breath of the Wild", "ids": ["01007ef00011e000"], "icon": "", "version": "1.9.0" }
+    { "name": "The Legend of Zelda: Breath of the Wild", "ids": ["01007ef00011e000"], "icon": "", "version": "1.9.0" },
+    { "name": "Diablo II: Resurrected", "ids": ["0100726014352000"], "icon": "" },
+    { "name": "Minecraft Dungeons", "ids": ["01006c100ec08000"], "icon": "" }
   ]
 }
