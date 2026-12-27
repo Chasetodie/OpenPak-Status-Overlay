@@ -37,6 +37,11 @@
     { "name": "Pico Park", "ids": ["01004ea00df70000"], "icon": "" },
     { "name": "Boomerang Fu", "ids": ["010081a00ee62000"], "icon": "" },
     { "name": "Minecraft", "ids": ["0100d71004694000"], "icon": "" },
-    { "name": "Pokemon Legends: Arceus", "ids": ["01001f5010dfa000"], "icon": "" }
+    { "name": "Pokemon Legends: Arceus", "ids": ["01001f5010dfa000"], "icon": "" },
+    { "name": "DOOM Eternal", "ids": ["0100b1a00d8ce000"], "icon": "" },
+    { "name": "Nintendo Switch Sports", "ids": ["0100d2f00d5c0000"], "icon": "" },
+    { "name": "Stardew Valley", "ids": ["0100e65002bb8000"], "icon": "" },
+    { "name": "The Legend of Zelda: Link's Awakening", "ids": ["01006bb00c6f0000"], "icon": "" },
+    { "name": "The Legend of Zelda: Tears of the Kingdom", "ids": ["0100f2c0115b6000"], "icon": "" }
   ]
 }
