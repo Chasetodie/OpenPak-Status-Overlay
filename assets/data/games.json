@@ -44,6 +44,7 @@
     { "name": "The Legend of Zelda: Link's Awakening", "ids": ["01006bb00c6f0000"], "icon": "" },
     { "name": "The Legend of Zelda: Tears of the Kingdom", "ids": ["0100f2c0115b6000"], "icon": "" },
     { "name": "Mina the Hollower", "ids": ["0100dcd01f306000"], "icon": "" },
-    { "name": "Risk of Rain 2", "ids": ["010076d00e4ba000"], "icon": "" }
+    { "name": "Risk of Rain 2", "ids": ["010076d00e4ba000"], "icon": "" },
+    { "name": "Grounded", "ids": ["01006f301ae9c000"], "icon": "" }
   ]
 }
