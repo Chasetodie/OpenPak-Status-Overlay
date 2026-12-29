@@ -49,6 +49,8 @@
     { "name": "Duck Game", "ids": ["0100750001c70000"], "icon": "" },
     { "name": "Gang Beasts", "ids": ["0100d58012e12000"], "icon": "" },
     { "name": "New Super Mario Bros. U Deluxe", "ids": ["0100ea80032ea000"], "icon": "" },
-    { "name": "PowerWash Simulator", "ids": ["0100926016012000"], "icon": "" }
+    { "name": "PowerWash Simulator", "ids": ["0100926016012000"], "icon": "" },
+    { "name": "Hello Kitty Island Adventure", "ids": ["010027901c89c000"], "icon": "" },
+    { "name": "It Takes Two", "ids": ["010092a0172e4000"], "icon": "" }
   ]
 }
