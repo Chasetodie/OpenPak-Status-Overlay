@@ -52,6 +52,7 @@
     { "name": "PowerWash Simulator", "ids": ["0100926016012000"], "icon": "" },
     { "name": "Hello Kitty Island Adventure", "ids": ["010027901c89c000"], "icon": "" },
     { "name": "It Takes Two", "ids": ["010092a0172e4000"], "icon": "" },
-    { "name": "Teenage Mutant Ninja Turtles: Shredder's Revenge", "ids": ["0100fe701475a000"], "icon": "" }
+    { "name": "Teenage Mutant Ninja Turtles: Shredder's Revenge", "ids": ["0100fe701475a000"], "icon": "" },
+    { "name": "Dragon Ball FighterZ", "ids": ["0100a250097f0000"], "icon": "" }
   ]
 }
