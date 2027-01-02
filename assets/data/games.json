@@ -57,6 +57,7 @@
     { "name": "BlazBlue: Cross Tag Battle", "ids": ["0100b61008208000"], "icon": "" },
     { "name": "Rivals of Aether", "ids": ["0100d2700de7c000"], "icon": "" },
     { "name": "Pokemon Brilliant Diamond / Shining Pearl", "ids": ["010018e011d92000"], "icon": "" },
-    { "name": "Fortnite", "ids": ["010025400aece000"], "icon": "" }
+    { "name": "Fortnite", "ids": ["010025400aece000"], "icon": "" },
+    { "name": "Super Mario Party", "ids": ["010036b0034e4000"], "icon": "" }
   ]
 }
